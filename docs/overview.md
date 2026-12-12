@@ -19,9 +19,9 @@ Android 17 (API 37) makes local network access a runtime permission. The platfor
 | Targets API 37 or higher | **Blocked by default.** You must declare and request `ACCESS_LOCAL_NETWORK` at runtime. |
 | Targets API 36 or lower | Granted implicitly. Android recommends **not** requesting the permission at runtime before you target API 37. |
 
-This is why the plugin can look like a no-op. The Capacitor 8 application template ships `targetSdkVersion 36`, so an application built on Capacitor 8 keeps its local network access and the plugin correctly reports `granted` — there is nothing to request.
+This is why the plugin can look like a no-op. The Capacitor 9 application template ships `targetSdkVersion 37`, so the permission is enforced out of the box. An application still on Capacitor 8 targets API 36 and keeps its local network access, and the plugin correctly reports `granted` — there is nothing to request.
 
-To make the permission effective, your application has to target API 37. See [Installation](installation.md) for the exact changes.
+To make the permission effective on Capacitor 8, your application has to target API 37. See [Installation](installation.md) for the exact changes.
 
 ## Platform support
 

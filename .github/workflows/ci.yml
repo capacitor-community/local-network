@@ -36,8 +36,33 @@ jobs:
           distribution: 'zulu'
           java-version: '21'
 
+      # Caches the Gradle dependency graph. Without it every run pulls the
+      # whole AGP toolchain from Maven Central, which intermittently answers
+      # 429 Too Many Requests on shared runners and fails the job.
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Capacitor 9 documents Xcode 27. Select it when the image ships it as a
+      # non-default toolchain, and always print what is actually in use.
+      - name: Use Xcode 27
+        run: |
+          if [ -d /Applications/Xcode_27.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.app
+          fi
+          xcodebuild -version
+
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
+
+      # Running cap sync in example-app repoints this plugin's Package.swift at
+      # the app's local Capacitor symlink, which only exists inside that app.
+      # Committing that rewrite breaks the plugin's own iOS build.
+      - name: Verify Package.swift Is Portable
+        run: |
+          if grep -Eq '\.package\(name: "capacitor-ios", path:' Package.swift; then
+            echo "::error::Package.swift depends on a local path instead of capacitor.git."
+            echo "Restore it after running cap sync in example-app."
+            exit 1
+          fi
 
       - name: Verify Plugin
         run: pnpm run verify
@@ -73,6 +98,8 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Install Plugin Dependencies
         run: pnpm install --frozen-lockfile

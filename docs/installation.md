@@ -7,7 +7,7 @@ npx cap sync
 
 ## Requirements
 
-- **Capacitor 8 or later** (`@capacitor/core >= 8.0.0`). The plugin was extracted from the Capacitor 9 core proposal and tracks the same `checkPermissions()` / `requestPermissions()` contract.
+- **Capacitor 9 or later** (`@capacitor/core >= 9.0.0`). The plugin was extracted from the Capacitor 9 core proposal and tracks the same `checkPermissions()` / `requestPermissions()` contract. Version 8.x of this plugin supports Capacitor 8.
 - **Android**, for the permission to be enforced. iOS and web always report `granted`.
 - **Android 17 (API 37) or later** on the device, and an application that **targets API 37**, for the permission to actually be enforced.
 
@@ -15,9 +15,11 @@ The `ACCESS_LOCAL_NETWORK` permission is declared by this plugin's own Android m
 
 ## Targeting API 37
 
-The permission is only enforced against applications that target API 37 or later. The Capacitor 8 application template ships `targetSdkVersion 36`, so with the defaults the permission is granted implicitly and this plugin reports `granted` without ever showing a prompt.
+The permission is only enforced against applications that target API 37 or later.
 
-To opt in, update `android/variables.gradle`:
+**Capacitor 9** builds against `compileSdkVersion 37` and AGP 9 infers `targetSdkVersion` from it, so the permission is enforced by default and there is nothing to configure.
+
+**Capacitor 8** ships `targetSdkVersion 36`, so the permission is granted implicitly and this plugin reports `granted` without ever showing a prompt. To opt in, update `android/variables.gradle`:
 
 ```gradle
 ext {
@@ -30,6 +32,6 @@ ext {
 `compileSdkVersion` must be at least 37 for the platform APIs to be available. Building against API 37 requires an Android Gradle Plugin that supports it — AGP 9.x or later.
 
 > **Note**
-> Android Studio offers to upgrade the Android Gradle Plugin when you open a project. Accepting that upgrade changes which Kotlin compiler compiles your application and its plugins; a plugin built against a newer Kotlin than yours cannot be read by your compiler. See [issue #3](https://github.com/capacitor-community/local-network/issues/3) if you hit `Class 'kotlin.Unit' was compiled with an incompatible version of Kotlin`.
+> Upgrading the Android Gradle Plugin to 9 changes how Kotlin is compiled: AGP 9 bundles the Kotlin Gradle Plugin, so an application no longer declares a Kotlin version of its own. This plugin follows the same model and no longer pins one.
 
 Once your application targets API 37, `checkPermissions()` reports the real permission state and `requestPermissions()` shows the system prompt.

@@ -35,6 +35,13 @@ Build and validate the web and native projects.
 
 This is useful to run in CI to verify that the plugin builds for all platforms.
 
+### The example app
+
+`example-app/` consumes this plugin through `file:..`. Running `cap sync` there
+makes Capacitor point the plugin's `Package.swift` at the app's local Capacitor
+symlink, so the app and its plugins share one copy. That path only exists inside
+the app: restore `Package.swift` before committing, or CI will reject it.
+
 #### `npm run lint` / `npm run fmt`
 
 Check formatting and code quality, autoformat/autofix if possible.
