@@ -14,6 +14,13 @@
   <a href="https://www.npmjs.com/package/@capacitor-community/local-network"><img src="https://img.shields.io/npm/v/@capacitor-community/local-network?style=flat-square" /></a>
 </p>
 
+## Compatibility
+
+| Plugin | Capacitor | Documentation                                                                              |
+| ------ | --------- | ------------------------------------------------------------------------------------------ |
+| 9.x    | 9.x       | This README                                                                                |
+| 8.x    | 8.x       | [README @ v8.0.1](https://github.com/capacitor-community/local-network/tree/v8.0.1)        |
+
 ## Requirements
 
 Android 17 (API 37) introduced the `ACCESS_LOCAL_NETWORK` runtime permission, and Android only enforces it against applications that **target API 37 or later**:
