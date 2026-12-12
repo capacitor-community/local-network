@@ -80,13 +80,13 @@ describe('AboutCardComponent', () => {
   describe('toggle', () => {
     it('should toggle expanded state', () => {
       fixture.detectChanges();
-      expect(component.expanded()).toBe(true);
-
-      component.toggle();
       expect(component.expanded()).toBe(false);
 
       component.toggle();
       expect(component.expanded()).toBe(true);
+
+      component.toggle();
+      expect(component.expanded()).toBe(false);
     });
 
     it('should toggle via click on icon', () => {
@@ -95,7 +95,7 @@ describe('AboutCardComponent', () => {
       toggleIcon.click();
       fixture.detectChanges();
 
-      expect(component.expanded()).toBe(false);
+      expect(component.expanded()).toBe(true);
     });
   });
 
@@ -105,6 +105,7 @@ describe('AboutCardComponent', () => {
       fixture.componentRef.setInput('content', 'Content');
       fixture.componentRef.setInput('githubUrl', 'https://github.com/test');
       fixture.componentRef.setInput('showGithubIcon', true);
+      component.expanded.set(true);
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement as HTMLElement;
@@ -128,6 +129,7 @@ describe('AboutCardComponent', () => {
       fixture.componentRef.setInput('content', 'Content');
       fixture.componentRef.setInput('githubUrl', 'https://github.com/test');
       fixture.componentRef.setInput('showGithubIcon', true);
+      component.expanded.set(true);
       fixture.detectChanges();
 
       const githubIcon = fixture.nativeElement.querySelector('.github-icon');

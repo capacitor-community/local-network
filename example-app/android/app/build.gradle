@@ -1,6 +1,14 @@
 // Apply the Android application plugin.
 apply plugin: 'com.android.application'
 
+def androidxActivityVersion = rootProject.ext.androidxActivityVersion
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
 android {
     lint {
         abortOnError = false
@@ -20,9 +28,8 @@ android {
     defaultConfig {
         applicationId "com.example.plugin"
         minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = 1
-        versionName = "8.0.0"
+        versionName = "9.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         aaptOptions {
@@ -44,7 +51,8 @@ android {
         // Configuration for release builds.
         release {
             debuggable false
-            minifyEnabled = false
+            // Capacitor 9 apps run R8 in release by default.
+            minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -64,9 +72,10 @@ android {
 }
 
 repositories {
-    flatDir{
-        // Include custom libraries located in these directories.
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    flatDir {
+        // Local .aar files, if any. Cordova plugins are wired in by cap sync
+        // only when the app actually has one installed.
+        dirs 'libs'
     }
 }
 
@@ -75,11 +84,12 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     // AndroidX and other dependencies.
+    // EdgeToEdge, used by MainActivity to enable edge-to-edge on Capacitor 9.
+    implementation "androidx.activity:activity:$androidxActivityVersion"
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
-    implementation project(':capacitor-cordova-android-plugins')
 
     // Test dependencies.
     testImplementation "junit:junit:$junitVersion"
