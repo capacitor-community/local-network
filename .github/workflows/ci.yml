@@ -36,8 +36,13 @@ jobs:
           distribution: 'zulu'
           java-version: '21'
 
-      # Capacitor 9 requires Xcode 27. Runners still shipping it as a
-      # non-default toolchain need it selected explicitly.
+      # Caches the Gradle dependency graph. Without it every run pulls the
+      # whole AGP toolchain from Maven Central, which intermittently answers
+      # 429 Too Many Requests on shared runners and fails the job.
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Capacitor 9 documents Xcode 27. Select it when the image ships it as a
+      # non-default toolchain, and always print what is actually in use.
       - name: Use Xcode 27
         run: |
           if [ -d /Applications/Xcode_27.app ]; then
@@ -93,6 +98,8 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Install Plugin Dependencies
         run: pnpm install --frozen-lockfile
