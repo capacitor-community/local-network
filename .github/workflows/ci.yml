@@ -48,6 +48,17 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Running cap sync in example-app repoints this plugin's Package.swift at
+      # the app's local Capacitor symlink, which only exists inside that app.
+      # Committing that rewrite breaks the plugin's own iOS build.
+      - name: Verify Package.swift Is Portable
+        run: |
+          if grep -Eq '\.package\(name: "capacitor-ios", path:' Package.swift; then
+            echo "::error::Package.swift depends on a local path instead of capacitor.git."
+            echo "Restore it after running cap sync in example-app."
+            exit 1
+          fi
+
       - name: Verify Plugin
         run: pnpm run verify
 

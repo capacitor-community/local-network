@@ -10,13 +10,13 @@ let package = Package(
             targets: ["LocalNetworkPlugin"])
     ],
     dependencies: [
-        .package(name: "capacitor-ios", path: "../../../../../../ios/App/CapApp-SPM/symlinks/capacitor-ios")
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0")
     ],
     targets: [
         .target(
             name: "LocalNetworkPlugin",
             dependencies: [
-                .product(name: "Capacitor", package: "capacitor-ios")
+                .product(name: "Capacitor", package: "capacitor")
             ],
             path: "ios/Sources/LocalNetworkPlugin"),
         .testTarget(
