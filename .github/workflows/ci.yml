@@ -36,6 +36,15 @@ jobs:
           distribution: 'zulu'
           java-version: '21'
 
+      # Capacitor 9 requires Xcode 27. Runners still shipping it as a
+      # non-default toolchain need it selected explicitly.
+      - name: Use Xcode 27
+        run: |
+          if [ -d /Applications/Xcode_27.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.app
+          fi
+          xcodebuild -version
+
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
