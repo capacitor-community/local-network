@@ -2,18 +2,6 @@ package com.capacitorjs.community.plugins.localnetwork.config
 
 import android.content.Context
 import com.getcapacitor.Plugin
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-
-/**
- * Data Transfer Object (DTO) for parsing capacitor.config.ts configuration.
- */
-@Serializable
-private data class LocalNetworkConfigData(
-    @SerialName("verboseLogging")
-    val verboseLogging: Boolean = false,
-)
 
 /**
  * Plugin configuration holder for the LocalNetwork plugin.
@@ -52,28 +40,13 @@ class LocalNetworkConfig(
     // ---------------------------------------------------------------------------
 
     init {
-        val parsedConfig = parseConfig(plugin)
-
-        verboseLogging = parsedConfig.verboseLogging
+        // Typed accessor from Capacitor's PluginConfig. A missing key, or a value
+        // of the wrong type, falls back to the default instead of throwing.
+        verboseLogging = plugin.config.getBoolean(KEY_VERBOSE_LOGGING, DEFAULT_VERBOSE_LOGGING)
     }
 
     private companion object {
-        private val json =
-            Json {
-                ignoreUnknownKeys = true
-                isLenient = true
-            }
-
-        private fun parseConfig(plugin: Plugin): LocalNetworkConfigData =
-            try {
-                val configJsonObject = plugin.config.getConfigJSON()
-                if (configJsonObject != null) {
-                    json.decodeFromString<LocalNetworkConfigData>(configJsonObject.toString())
-                } else {
-                    LocalNetworkConfigData()
-                }
-            } catch (_: Exception) {
-                LocalNetworkConfigData()
-            }
+        private const val KEY_VERBOSE_LOGGING = "verboseLogging"
+        private const val DEFAULT_VERBOSE_LOGGING = false
     }
 }
