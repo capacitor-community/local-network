@@ -23,7 +23,7 @@ Android 17 (API 37) introduced the `ACCESS_LOCAL_NETWORK` runtime permission, an
 | Targets API 37+ | Blocked by default. The permission must be requested at runtime. |
 | Targets API 36 or lower | Granted implicitly. The permission is not enforced. |
 
-The Capacitor 8 application template ships `targetSdkVersion 36`, so with the defaults the permission is not enforced and this plugin reports `granted` without showing a prompt. See [Installation](docs/installation.md) for how to target API 37.
+The Capacitor 9 application template ships `targetSdkVersion 37`, so the permission is enforced by default once you upgrade. On Capacitor 8 the template ships `targetSdkVersion 36` and the plugin reports `granted` without showing a prompt. See [Installation](docs/installation.md) for details.
 
 This plugin was extracted from the Capacitor 9 core proposal ([ionic-team/capacitor#8624](https://github.com/ionic-team/capacitor/pull/8624)) at the maintainers' request — see [capacitor-community/proposals#244](https://github.com/capacitor-community/proposals/issues/244).
 
